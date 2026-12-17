@@ -2,6 +2,8 @@
 
 # Pulsix Sequence MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zebrix-group-pulsix-sequence-mcp-11f2563d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zebrix-group-pulsix-sequence-mcp-11f2563d)
+
 Pulsix Sequence connects facilities teams and building owners to equipment history, utility intervals, building documents and work proposals. Ask an assistant to find the maintenance record behind a claim, flag missing meter readings or prepare a draft for a human reviewer.
 
 **Hosted service** — The production endpoint requires a Sequence account and authorization. This repository contains public setup instructions and discovery metadata for a hosted service. The implementation is private.
