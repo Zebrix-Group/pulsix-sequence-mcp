@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.pulsixai/sequence",
+  "title": "Pulsix Sequence",
+  "version": "0.1.0",
+  "description": "Find building equipment history, energy use and cited records. Draft work proposals for review.",
+  "websiteUrl": "https://pulsixsequence.ai/mcp",
+  "repository": {
+    "url": "https://github.com/Zebrix-Group/pulsix-sequence-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://pulsixsequence.ai/pulsix-sequence.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.pulsixsequence.ai/mcp"
+    }
+  ]
+}

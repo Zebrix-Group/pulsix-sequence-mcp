@@ -1,0 +1,164 @@
+[
+  {
+    "name": "find_workflow",
+    "toolset": "core",
+    "mode": "read",
+    "summary": "Search Sequence's 27 tools and workflows by plain-English operator intent."
+  },
+  {
+    "name": "run_workflow",
+    "toolset": "core",
+    "mode": "dispatch",
+    "summary": "Invoke any workflow, including operations that create or change drafts or staged intake. Confirm changes before use."
+  },
+  {
+    "name": "whoami",
+    "toolset": "core",
+    "mode": "read",
+    "summary": "Inspect current authenticated Sequence identity, connected MCP client grant, and per-building roles and MCP-permitted capabilities."
+  },
+  {
+    "name": "list_buildings",
+    "toolset": "core",
+    "mode": "read",
+    "summary": "List all authorized buildings in your Sequence portfolio with roles, capabilities, and summary metrics."
+  },
+  {
+    "name": "get_building",
+    "toolset": "core",
+    "mode": "read",
+    "summary": "Get detailed metadata, metrics, and role-scoped visibility for a single authorized building."
+  },
+  {
+    "name": "search_evidence",
+    "toolset": "core",
+    "mode": "read",
+    "summary": "Search accepted building documents with exact character-offset citations and optional BasGraph OEM technical guidance."
+  },
+  {
+    "name": "list_assets",
+    "toolset": "portfolio",
+    "mode": "read",
+    "summary": "List authorized building equipment and assets (HVAC, chillers, AHUs, RTUs) with pagination."
+  },
+  {
+    "name": "get_asset_history",
+    "toolset": "portfolio",
+    "mode": "read",
+    "summary": "Inspect chronological maintenance events, inspections, and authorized historical service orders for a specific piece of equipment."
+  },
+  {
+    "name": "list_building_records",
+    "toolset": "portfolio",
+    "mode": "read",
+    "summary": "Search manual Building Health Record entries and (when authorized) legacy archive work orders."
+  },
+  {
+    "name": "list_documents",
+    "toolset": "evidence",
+    "mode": "read",
+    "summary": "List accepted building documents (and pending intake documents for finance-write users)."
+  },
+  {
+    "name": "get_document",
+    "toolset": "evidence",
+    "mode": "read",
+    "summary": "Read metadata, parser state, and bounded extracted text for a single authorized building document."
+  },
+  {
+    "name": "resolve_citation",
+    "toolset": "evidence",
+    "mode": "read",
+    "summary": "Re-verify a Sequence citation handle against current document permissions, version, hash, and exact character offsets."
+  },
+  {
+    "name": "get_financial_facts",
+    "toolset": "evidence",
+    "mode": "read",
+    "summary": "Retrieve reviewed structured financial facts (invoices, budgets, reserves, spend) for finance-authorized users."
+  },
+  {
+    "name": "get_building_energy",
+    "toolset": "energy_twins",
+    "mode": "read",
+    "summary": "Read 7-day 15-minute Smart Meter Texas interval load curves and 31-day daily totals with actual/estimated flags and gaps."
+  },
+  {
+    "name": "get_building_integrations",
+    "toolset": "energy_twins",
+    "mode": "read",
+    "summary": "Inspect connected building data feeds, Smart Meter Texas status, and registered source integrations."
+  },
+  {
+    "name": "get_building_twin_summary",
+    "toolset": "energy_twins",
+    "mode": "read",
+    "summary": "Read modeled digital twin summaries, campus EnergyPlus simulation outputs, and scenario comparisons."
+  },
+  {
+    "name": "list_work_proposals",
+    "toolset": "work",
+    "mode": "read",
+    "summary": "List reviewed work proposals for a building with cursor pagination and role-scoped cost visibility."
+  },
+  {
+    "name": "get_work_proposal",
+    "toolset": "work",
+    "mode": "read",
+    "summary": "Inspect a single reviewed work proposal including scope, state, version etag, and finance-gated cost details."
+  },
+  {
+    "name": "draft_work_proposal",
+    "toolset": "work",
+    "mode": "draft",
+    "summary": "Create an idempotent draft work proposal requiring human review and approval in app.pulsixsequence.ai."
+  },
+  {
+    "name": "revise_work_proposal",
+    "toolset": "work",
+    "mode": "draft",
+    "summary": "Revise an existing draft work proposal using optimistic concurrency (expected etag) and an idempotency key."
+  },
+  {
+    "name": "list_recipient_packs",
+    "toolset": "packs",
+    "mode": "read",
+    "summary": "List external recipient evidence packs (insurance, lending, audit) and their issuance status for a building."
+  },
+  {
+    "name": "list_pack_requests",
+    "toolset": "packs",
+    "mode": "read",
+    "summary": "List pending recipient evidence pack requests awaiting source-owner review or approval."
+  },
+  {
+    "name": "list_pack_approvals",
+    "toolset": "packs",
+    "mode": "read",
+    "summary": "List recipient pack approval receipts recorded for the signed-in principal."
+  },
+  {
+    "name": "create_incoming_upload_handoff",
+    "toolset": "intake",
+    "mode": "read",
+    "summary": "Generate a browser upload handoff link to app.pulsixsequence.ai/incoming for PDFs, invoices, and images alongside registered source IDs."
+  },
+  {
+    "name": "stage_text_document_intake",
+    "toolset": "intake",
+    "mode": "draft",
+    "summary": "Stage bounded plain-text (UTF-8 text/plain <= 60 KB) into Sequence's KMS quarantine queue for GuardDuty scanning."
+  },
+  {
+    "name": "get_document_intake_status",
+    "toolset": "intake",
+    "mode": "read",
+    "summary": "Read-only check of a staged document's intake state and live S3 GuardDuty malware scan status without mutating Desk."
+  },
+  {
+    "name": "refresh_document_intake",
+    "toolset": "intake",
+    "mode": "draft",
+    "summary": "Advance a clean GuardDuty-scanned document from pending-scan to review-ready for human review in /incoming."
+  }
+]
