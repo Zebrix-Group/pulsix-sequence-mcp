@@ -9,7 +9,7 @@
     "name": "run_workflow",
     "toolset": "core",
     "mode": "dispatch",
-    "summary": "Invoke any workflow, including operations that create or change drafts or staged intake. Confirm changes before use."
+    "summary": "Run a named Sequence workflow with validated arguments. Draft creation, draft revisions, text staging and intake refreshes are writes that need user confirmation. Automatic retries can duplicate changes."
   },
   {
     "name": "whoami",
@@ -57,13 +57,13 @@
     "name": "list_documents",
     "toolset": "evidence",
     "mode": "read",
-    "summary": "List accepted building documents (and pending intake documents for finance-write users)."
+    "summary": "List accepted building documents. Users with finance.write can also see pending and review-ready intake documents."
   },
   {
     "name": "get_document",
     "toolset": "evidence",
     "mode": "read",
-    "summary": "Read metadata, parser state, and bounded extracted text for a single authorized building document."
+    "summary": "Read metadata, parser status, sections and a limited excerpt from an authorized document."
   },
   {
     "name": "resolve_citation",
@@ -75,25 +75,25 @@
     "name": "get_financial_facts",
     "toolset": "evidence",
     "mode": "read",
-    "summary": "Retrieve reviewed structured financial facts (invoices, budgets, reserves, spend) for finance-authorized users."
+    "summary": "Retrieve reviewed financial facts from quotes, estimates, budgets, invoices and payments. Requires finance.view."
   },
   {
     "name": "get_building_energy",
     "toolset": "energy_twins",
     "mode": "read",
-    "summary": "Read 7-day 15-minute Smart Meter Texas interval load curves and 31-day daily totals with actual/estimated flags and gaps."
+    "summary": "Read seven days of 15-minute Smart Meter Texas intervals and 31 days of daily totals. Estimated readings and gaps are flagged. Requires finance.view and aggregate access."
   },
   {
     "name": "get_building_integrations",
     "toolset": "energy_twins",
     "mode": "read",
-    "summary": "Inspect connected building data feeds, Smart Meter Texas status, and registered source integrations."
+    "summary": "Check connections to Smart Meter Texas, weather, building automation and catalog data sources. Requires finance.view and aggregate access."
   },
   {
     "name": "get_building_twin_summary",
     "toolset": "energy_twins",
     "mode": "read",
-    "summary": "Read modeled digital twin summaries, campus EnergyPlus simulation outputs, and scenario comparisons."
+    "summary": "Compare modeled digital twin scenarios labeled modeled_simulation. Requires finance.view and aggregate access."
   },
   {
     "name": "list_work_proposals",
@@ -117,7 +117,7 @@
     "name": "revise_work_proposal",
     "toolset": "work",
     "mode": "draft",
-    "summary": "Revise an existing draft work proposal using optimistic concurrency (expected etag) and an idempotency key."
+    "summary": "Revise a draft work proposal using the current version (expected_etag) and an idempotency key. Stale versions and proposals that have left draft status are rejected."
   },
   {
     "name": "list_recipient_packs",
@@ -141,24 +141,24 @@
     "name": "create_incoming_upload_handoff",
     "toolset": "intake",
     "mode": "read",
-    "summary": "Generate a browser upload handoff link to app.pulsixsequence.ai/incoming for PDFs, invoices, and images alongside registered source IDs."
+    "summary": "Get a browser upload link for PDFs, invoices and images, plus active registered source IDs. Requires finance.write."
   },
   {
     "name": "stage_text_document_intake",
     "toolset": "intake",
     "mode": "draft",
-    "summary": "Stage bounded plain-text (UTF-8 text/plain <= 60 KB) into Sequence's KMS quarantine queue for GuardDuty scanning."
+    "summary": "Stage 1–60,000 characters of UTF-8 plain text for malware scanning. Binary files, PDFs and images require browser upload. Requires finance.write."
   },
   {
     "name": "get_document_intake_status",
     "toolset": "intake",
     "mode": "read",
-    "summary": "Read-only check of a staged document's intake state and live S3 GuardDuty malware scan status without mutating Desk."
+    "summary": "Check intake status and the current GuardDuty scan result without changing the document or building revision. Requires finance.write."
   },
   {
     "name": "refresh_document_intake",
     "toolset": "intake",
     "mode": "draft",
-    "summary": "Advance a clean GuardDuty-scanned document from pending-scan to review-ready for human review in /incoming."
+    "summary": "Extract text from a staged document after a clean scan and mark it ready for human review. Requires finance.write. A person must still accept it in Sequence."
   }
 ]

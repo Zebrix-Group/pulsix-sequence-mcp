@@ -13,7 +13,17 @@ Pulsix Sequence connects facilities teams and building owners to equipment histo
 3. Sign in on the Sequence authorization page with your email verification code. Review the client and authorize the connection. Never paste a code, token or password into chat.
 4. Ask “Which buildings can I access?” and select a building before requesting records.
 
-Six tools load by default. Start with `find_workflow` to search the [27 workflows](tools.json). Use `run_workflow` to invoke the selected operation. This dispatcher can make changes. Confirm draft and intake changes with the user before invoking them and check existing state before retrying. Clients supporting the `X-Pulsix-Toolsets` header can set its value to `all` to list every tool.
+### Choose a tool list
+
+| Connection | Tools | What the assistant sees |
+| --- | ---: | --- |
+| `/mcp` | 6 | Four core lookups, `find_workflow` for discovery and `run_workflow` for execution |
+| `/mcp?toolsets=all` | 27 | The [full catalog](tools.json), including both workflow helpers |
+| `/mcp?toolsets=direct` | 25 | Each operation has its own input schema. Both workflow helpers are unavailable. |
+
+Use these paths on `https://mcp.pulsixsequence.ai`. Clients that support custom headers can also request the full catalog with `X-Pulsix-Toolsets: all` on `/mcp`. The same building permissions apply to every connection.
+
+The four write operations create or revise a draft, stage text or refresh document intake. Confirm changes with the user before calling them directly or through `run_workflow`. Check the current state before retrying.
 
 ## Questions to try
 
