@@ -4,7 +4,7 @@
 
 Pulsix Sequence connects facilities teams and building owners to equipment history, utility intervals, building documents and work proposals. Ask an assistant to find the maintenance record behind a claim, flag missing meter readings or prepare a draft for a human reviewer.
 
-**Release status** — Sandbox tested. Public activation is pending. This repository contains public setup instructions and discovery metadata for a hosted service. The implementation is private.
+**Hosted service** — The production endpoint requires a Sequence account and authorization. This repository contains public setup instructions and discovery metadata for a hosted service. The implementation is private.
 
 ## Connect a remote MCP client
 
@@ -28,5 +28,7 @@ Six tools load by default. Start with `find_workflow` to search the [27 workflow
 The 22 read tools, four draft or intake tools and one dispatcher respect Sequence roles. Evidence and utility data depend on connected sources. Treat missing readings as unavailable. Keep simulations separate from measurements. The connector cannot operate equipment, approve spending, dispatch contractors, accept documents or issue evidence packs.
 
 Disconnect in the client and [revoke the grant](https://mcp.pulsixsequence.ai/oauth/grants) to stop future access. Contact [Zebrix Group Inc.](mailto:info@pulsixai.io) for support without including private records or credentials.
+
+[Privacy](https://pulsixsequence.ai/privacy) · [Terms](https://pulsixsequence.ai/terms) · [Support](https://pulsixsequence.ai/support)
 
 [Setup guide](https://pulsixsequence.ai/mcp) · [Registry metadata](server.json) · [Server card](https://mcp.pulsixsequence.ai/.well-known/mcp/server-card.json)
